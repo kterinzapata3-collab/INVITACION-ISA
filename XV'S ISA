@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Invitación Especial</title>
+
+<style>
+body{
+  margin:0;
+  font-family: 'Segoe UI';
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  text-align:center;
+  color:#333;
+}
+
+.container{
+  margin-top:100px;
+}
+
+.card{
+  background:white;
+  padding:40px;
+  border-radius:20px;
+  display:inline-block;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{
+  color:#e91e63;
+}
+
+.btn{
+  margin-top:20px;
+  display:inline-block;
+  padding:10px 20px;
+  background:#e91e63;
+  color:white;
+  text-decoration:none;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card">
+    <h1>✨ Estás Invitado ✨</h1>
+    <h2 id="nombre"></h2>
+    <p id="mesa"></p>
+    <p id="cupos"></p>
+
+    <a id="whatsapp" class="btn" target="_blank">
+      Confirmar asistencia
+    </a>
+  </div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+const titulo = params.get("titulo") || "";
+const nombre = params.get("nombre") || "Invitado Especial";
+const mesa = params.get("mesa") || "Por asignar";
+const cupos = params.get("cupos") || "1";
+
+document.getElementById("nombre").innerText = titulo + " " + nombre;
+document.getElementById("mesa").innerText = "Mesa: " + mesa;
+document.getElementById("cupos").innerText = "Cupos: " + cupos;
+
+// CAMBIA ESTE NÚMERO POR EL TUYO
+const telefono = "573001234567";
+
+const mensaje = `Hola, confirmo asistencia:\nNombre: ${nombre}\nCupos: ${cupos}\nMesa: ${mesa}`;
+
+document.getElementById("whatsapp").href =
+  `https://wa.me/${telefono}?text=` + encodeURIComponent(mensaje);
+</script>
+
+</body>
+</html>
